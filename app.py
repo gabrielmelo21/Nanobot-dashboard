@@ -25,9 +25,22 @@ st.markdown("""
         font-family: 'Nunito', sans-serif;
     }
 
-    /* Background */
-    .stApp {
-        background: #FFF8F2;
+    /* Background - Dark theme */
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background: #1C1C1E !important;
+    }
+    .stApp > header {
+        background: #1C1C1E !important;
+    }
+    /* Toolbar / top bar */
+    [data-testid="stToolbar"], [data-testid="stDecoration"] {
+        background: #1C1C1E !important;
+    }
+    /* General text in main area */
+    .main p, .main span:not([data-testid="stSidebar"] *),
+    .main div:not([data-testid="stSidebar"] *),
+    .main label {
+        color: #E0E0E0 !important;
     }
 
     /* Sidebar */
@@ -38,27 +51,55 @@ st.markdown("""
     [data-testid="stSidebar"] * {
         color: #fff !important;
     }
-    [data-testid="stSidebar"] .stRadio label {
-        background: rgba(255,255,255,0.15);
-        border-radius: 12px;
-        padding: 10px 16px;
-        margin: 4px 0;
-        display: block;
-        cursor: pointer;
-        font-weight: 700;
-        font-size: 15px;
-        transition: background 0.2s;
-    }
-    [data-testid="stSidebar"] .stRadio label:hover {
-        background: rgba(255,255,255,0.28);
-    }
+
+    /* Sidebar section labels */
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-        font-size: 12px;
-        opacity: 0.75;
-        font-weight: 600;
+        font-size: 11px !important;
+        opacity: 0.80;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 1px;
-        margin: 20px 0 6px 0;
+        letter-spacing: 1.5px;
+        margin: 20px 0 8px 0;
+    }
+
+    /* Nav buttons in sidebar */
+    [data-testid="stSidebar"] .stButton {
+        width: 100%;
+        margin: 3px 0;
+    }
+    [data-testid="stSidebar"] .stButton > button {
+        width: 100% !important;
+        background: rgba(255,255,255,0.15) !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 12px 16px !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+        box-shadow: none !important;
+        transition: background 0.2s !important;
+    }
+    [data-testid="stSidebar"] .stButton > button:hover {
+        background: rgba(255,255,255,0.28) !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stSidebar"] .stButton > button[kind="primary"],
+    [data-testid="stSidebar"] .stButton > button.nav-active {
+        background: rgba(255,255,255,0.32) !important;
+        border-left: 4px solid #fff !important;
+    }
+
+    /* Sidebar info text */
+    [data-testid="stSidebar"] code,
+    [data-testid="stSidebar"] small {
+        color: rgba(255,255,255,0.85) !important;
+        background: rgba(0,0,0,0.15) !important;
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 11px;
     }
 
     /* Header */
@@ -83,22 +124,22 @@ st.markdown("""
 
     /* Cards */
     .note-card {
-        background: #fff;
+        background: #2C2C2E;
         border-radius: 16px;
         padding: 20px 24px;
         margin-bottom: 16px;
         border-left: 5px solid #FF8C00;
-        box-shadow: 0 2px 12px rgba(255,140,0,0.10);
+        box-shadow: 0 2px 16px rgba(0,0,0,0.4);
         position: relative;
     }
     .note-card h4 {
-        color: #CC5500;
+        color: #FF8C00;
         font-weight: 800;
         font-size: 16px;
         margin: 0 0 8px 0;
     }
     .note-card p {
-        color: #555;
+        color: #ccc;
         margin: 0;
         font-size: 14px;
         line-height: 1.6;
@@ -106,13 +147,13 @@ st.markdown("""
     }
     .note-meta {
         font-size: 11px;
-        color: #aaa;
+        color: #666;
         margin-top: 10px;
         font-family: 'JetBrains Mono', monospace;
     }
     .note-tag {
-        background: #FFF0E0;
-        color: #CC5500;
+        background: #3A2800;
+        color: #FF8C00;
         border-radius: 20px;
         padding: 2px 10px;
         font-size: 11px;
@@ -142,21 +183,30 @@ st.markdown("""
     .stTextArea > div > div > textarea,
     .stSelectbox > div > div {
         border-radius: 10px !important;
-        border: 2px solid #FFD0A0 !important;
+        border: 2px solid #3A3A3C !important;
         font-family: 'Nunito', sans-serif !important;
-        background: #fff !important;
+        background: #2C2C2E !important;
+        color: #E0E0E0 !important;
     }
     .stTextInput > div > div > input:focus,
     .stTextArea > div > div > textarea:focus {
         border-color: #FF8C00 !important;
-        box-shadow: 0 0 0 3px rgba(255,140,0,0.15) !important;
+        box-shadow: 0 0 0 3px rgba(255,140,0,0.20) !important;
+        color: #E0E0E0 !important;
+    }
+    /* Labels dos inputs */
+    .stTextInput label,
+    .stTextArea label,
+    .stSelectbox label {
+        color: #aaa !important;
+        font-weight: 700 !important;
     }
 
     /* Empty state */
     .empty-state {
         text-align: center;
         padding: 60px 20px;
-        color: #cca070;
+        color: #666;
     }
     .empty-state .cat-icon {
         font-size: 64px;
@@ -164,25 +214,58 @@ st.markdown("""
     }
     .empty-state h3 {
         font-weight: 800;
-        color: #CC8050;
+        color: #FF8C00;
+    }
+    .empty-state p { color: #666; }
+
+    /* Inputs global fix */
+    input, textarea {
+        color: #E0E0E0 !important;
+    }
+    input::placeholder, textarea::placeholder {
+        color: #555 !important;
     }
 
-    /* Expander */
+    /* Expander dark */
+    [data-testid="stExpander"] {
+        background: #2C2C2E !important;
+        border: 1px solid #3A3A3C !important;
+        border-radius: 12px !important;
+    }
     .streamlit-expanderHeader {
-        background: #FFF0E0;
+        background: #2C2C2E;
         border-radius: 12px;
         font-weight: 700;
-        color: #CC5500;
+        color: #FF8C00 !important;
+    }
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary *,
+    [data-testid="stExpander"] summary p,
+    [data-testid="stExpanderToggleIcon"] {
+        color: #FF8C00 !important;
+        background: transparent !important;
+    }
+
+    /* Popover dark */
+    [data-testid="stPopover"] > div {
+        background: #2C2C2E !important;
+        border: 1px solid #3A3A3C !important;
+    }
+
+    /* Alerts */
+    [data-testid="stAlert"] {
+        background: #2C2C2E !important;
+        border-left-color: #FF8C00 !important;
     }
 
     /* Divider */
-    hr { border-color: #FFD0A0; }
+    hr { border-color: #3A3A3C; }
 
     /* Section title */
     .section-title {
         font-size: 1.1rem;
         font-weight: 900;
-        color: #CC5500;
+        color: #FF8C00;
         text-transform: uppercase;
         letter-spacing: 1px;
         margin-bottom: 16px;
@@ -237,6 +320,16 @@ def update_note(note_id: str, title: str, content: str, tags: list[str]):
     save_notes(notes)
 
 # ── Sidebar ──────────────────────────────────────────────────────────────────
+NAV_ITEMS = [
+    ("📝 Anotações",    "anotacoes"),
+    ("✅ Tarefas",      "tarefas"),
+    ("🔔 Lembretes",    "lembretes"),
+    ("⚙️ Configurações","configuracoes"),
+]
+
+if "page" not in st.session_state:
+    st.session_state.page = "anotacoes"
+
 with st.sidebar:
     logo_path = Path(__file__).parent / "nanobot_logo.png"
     if logo_path.exists():
@@ -245,20 +338,20 @@ with st.sidebar:
         st.markdown("## 🐱 Nanobot")
 
     st.markdown("**Menu**")
-    page = st.radio(
-        "",
-        ["📝 Anotações", "✅ Tarefas", "🔔 Lembretes", "⚙️ Configurações"],
-        label_visibility="collapsed",
-    )
+    for label, key in NAV_ITEMS:
+        if st.button(label, key=f"nav_{key}", use_container_width=True):
+            st.session_state.page = key
 
     st.markdown("**Workspace**")
     st.markdown(
-        f"<span style='font-family:JetBrains Mono,monospace;font-size:11px;word-break:break-all'>{WORKSPACE}</span>",
+        f"<code style='font-size:10px;word-break:break-all;display:block'>{WORKSPACE}</code>",
         unsafe_allow_html=True,
     )
 
     notes_count = len(load_notes())
-    st.markdown(f"**{notes_count}** anotação{'s' if notes_count != 1 else ''} salva{'s' if notes_count != 1 else ''}")
+    st.markdown(f"<small>🗒️ **{notes_count}** anotaç{'ões' if notes_count != 1 else 'ão'} salva{'s' if notes_count != 1 else ''}</small>", unsafe_allow_html=True)
+
+page = st.session_state.page
 
 # ── Header ───────────────────────────────────────────────────────────────────
 st.markdown("""
@@ -271,7 +364,7 @@ st.markdown("""
 # ── Pages ─────────────────────────────────────────────────────────────────────
 
 # ── ANOTAÇÕES ────────────────────────────────────────────────────────────────
-if page == "📝 Anotações":
+if page == "anotacoes":
     col_main, col_form = st.columns([3, 2], gap="large")
 
     with col_form:
@@ -311,40 +404,77 @@ if page == "📝 Anotações":
 
             st.markdown(f'<div class="section-title">📚 {len(notes)} Anotação{"ões" if len(notes) != 1 else ""}</div>', unsafe_allow_html=True)
 
-            for note in notes:
+            # ── Modal de visualização ──────────────────────────────────────
+            @st.dialog("📌 Anotação", width="large")
+            def view_note_modal(note):
                 tags_html = "".join(f'<span class="note-tag">#{t}</span>' for t in note.get("tags", []))
-                dt = datetime.fromisoformat(note["created_at"]).strftime("%d/%m/%Y %H:%M")
+                dt_created = datetime.fromisoformat(note["created_at"]).strftime("%d/%m/%Y %H:%M")
+                dt_updated = datetime.fromisoformat(note["updated_at"]).strftime("%d/%m/%Y %H:%M")
 
-                with st.expander(f"📌 {note['title']}", expanded=False):
-                    st.markdown(f"""
-                    <div>
-                        <div style="color:#555;line-height:1.7;white-space:pre-wrap;font-size:14px">{note['content']}</div>
-                        <div style="margin-top:12px">{tags_html}</div>
-                        <div class="note-meta">Criado em {dt}</div>
-                    </div>
-                    """, unsafe_allow_html=True)
+                st.markdown(f"<h3 style='color:#FF8C00;margin:0 0 12px 0'>{note['title']}</h3>", unsafe_allow_html=True)
 
-                    edit_col, del_col = st.columns([1, 1])
+                if tags_html:
+                    st.markdown(f"<div style='margin-bottom:16px'>{tags_html}</div>", unsafe_allow_html=True)
 
-                    with edit_col:
-                        with st.popover("✏️ Editar"):
-                            e_title = st.text_input("Título", value=note["title"], key=f"et_{note['id']}")
-                            e_content = st.text_area("Conteúdo", value=note["content"], key=f"ec_{note['id']}", height=150)
-                            e_tags = st.text_input("Tags", value=", ".join(note.get("tags", [])), key=f"etg_{note['id']}")
-                            if st.button("Salvar edição", key=f"esave_{note['id']}"):
-                                tags = [t.strip() for t in e_tags.split(",") if t.strip()]
-                                update_note(note["id"], e_title, e_content, tags)
-                                st.rerun()
+                st.markdown(f"""
+                <div style='background:#1C1C1E;border-radius:12px;padding:20px;
+                            color:#E0E0E0;line-height:1.8;font-size:15px;
+                            white-space:pre-wrap;max-height:300px;
+                            overflow-y:auto;border:1px solid #3A3A3C'>
+{note['content']}
+                </div>
+                """, unsafe_allow_html=True)
 
-                    with del_col:
-                        if st.button("🗑️ Deletar", key=f"del_{note['id']}"):
+                st.markdown(f"""
+                <div style='color:#666;font-size:11px;font-family:JetBrains Mono,monospace;margin-top:12px'>
+                    📅 Criado em {dt_created} &nbsp;·&nbsp; ✏️ Editado em {dt_updated}
+                </div>
+                """, unsafe_allow_html=True)
+
+                st.divider()
+
+                # Edição inline no modal
+                with st.expander("✏️ Editar esta anotação"):
+                    e_title   = st.text_input("Título",    value=note["title"],                          key=f"et_{note['id']}")
+                    e_content = st.text_area("Conteúdo",   value=note["content"], height=200,            key=f"ec_{note['id']}")
+                    e_tags    = st.text_input("Tags",       value=", ".join(note.get("tags", [])),        key=f"etg_{note['id']}")
+                    col_save, col_del = st.columns([2, 1])
+                    with col_save:
+                        if st.button("💾 Salvar edição", key=f"esave_{note['id']}", use_container_width=True):
+                            update_note(note["id"], e_title, e_content,
+                                        [t.strip() for t in e_tags.split(",") if t.strip()])
+                            st.rerun()
+                    with col_del:
+                        if st.button("🗑️ Deletar", key=f"del_{note['id']}", use_container_width=True):
                             delete_note(note["id"])
                             st.rerun()
 
+            # ── Cards da lista ─────────────────────────────────────────────
+            for note in notes:
+                tags_html  = "".join(f'<span class="note-tag">#{t}</span>' for t in note.get("tags", []))
+                dt         = datetime.fromisoformat(note["created_at"]).strftime("%d/%m/%Y")
+                preview    = note["content"][:120].replace("\n", " ")
+                if len(note["content"]) > 120:
+                    preview += "…"
+
+                # Card clicável
+                st.markdown(f"""
+                <div class="note-card">
+                    <h4>{note['title']}</h4>
+                    <p style='color:#999;font-size:13px;margin:0 0 10px 0'>{preview}</p>
+                    <div>{tags_html}</div>
+                    <div class="note-meta">📅 {dt}</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+                if st.button("👁️ Abrir", key=f"open_{note['id']}", use_container_width=False):
+                    view_note_modal(note)
+
 # ── COMING SOON PAGES ────────────────────────────────────────────────────────
-elif page in ["✅ Tarefas", "🔔 Lembretes", "⚙️ Configurações"]:
-    icon_map = {"✅ Tarefas": "✅", "🔔 Lembretes": "🔔", "⚙️ Configurações": "⚙️"}
-    name = page.split(" ", 1)[1]
+elif page in ["tarefas", "lembretes", "configuracoes"]:
+    icon_map = {"tarefas": "✅", "lembretes": "🔔", "configuracoes": "⚙️"}
+    name_map = {"tarefas": "Tarefas", "lembretes": "Lembretes", "configuracoes": "Configurações"}
+    name = name_map[page]
     st.markdown(f"""
     <div class="empty-state" style="padding-top:80px">
         <div class="cat-icon">{icon_map[page]}</div>
